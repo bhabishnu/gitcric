@@ -3,3 +3,8 @@ data/
 dist/
 *.log
 archive/
+
+# Claude Code
+.claude/
+CLAUDE.md
+AGENTS.md
