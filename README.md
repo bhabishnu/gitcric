@@ -2,9 +2,36 @@
 
 Your GitHub, rated out of 99 — as a cricket card.
 
+**Live:** https://gitcric.dev
+
 <p align="center">
   <img src="web/public/readme/showcase.png" width="880" alt="Torvalds, Rauchg, Sindresorhus, Knadh and Soumith as GitCric cricket cards" />
 </p>
+
+## Demo
+
+https://github.com/user-attachments/assets/487daac1-dd5d-4747-b2f1-021063ac6b8c
+
+*26-second demo — scouting a profile, format switching, and the card download.*
+
+## Run locally
+
+```bash
+git clone https://github.com/bhabishnu/gitcric.git
+cd gitcric/web
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+A GitHub token is optional but recommended for higher rate limits — create `web/.env.local`
+containing `GITHUB_TOKEN=ghp_yourtoken`. The token needs no scopes (it reads public data
+only) and never reaches the client.
+
+The app runs entirely on prebuilt static data in [`web/gen/`](web/gen/) — no database and
+no data pipeline setup is needed to run the web app. (The [`src/`](src/) ETL only matters
+for regenerating cricketer data.)
 
 ## Scout your own
 
