@@ -5,6 +5,6 @@ dist/
 archive/
 
 # Claude Code
-.claude/
+.claude/settings.local.json
 CLAUDE.md
 AGENTS.md
