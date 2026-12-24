@@ -29,7 +29,8 @@ npm run dev
 ```
 
 Scripts: `npm run export-data` (DB → JSON), `npm run calibrate [login…]` (scoring
-trail), `npm run match-check [login…]` (twin validation), `npm run typecheck`.
+trail), `npm run match-check [login…]` (twin validation), `npm run typecheck`,
+`npm test`.
 
 ## Deploy (Vercel)
 

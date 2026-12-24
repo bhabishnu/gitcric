@@ -11,6 +11,7 @@
     "export-data": "tsx scripts/export-data.ts",
     "gen-flags": "tsx scripts/gen-flags.ts",
     "gen:showcase": "tsx scripts/gen-showcase.ts",
+    "test": "tsx --test tests/*.test.ts",
     "copy-check": "tsx scripts/copy-check.ts",
     "calibrate": "tsx scripts/calibrate.ts",
     "match-check": "tsx scripts/match-check.ts"
