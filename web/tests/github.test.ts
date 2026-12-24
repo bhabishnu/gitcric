@@ -63,7 +63,22 @@ test("fails the scout instead of counting unreadable years as zero", async () =>
 test("does not hammer GitHub once it is throttling", async () => {
   const calls = stubGitHub(() => json({}, 403));
   await rejectsWith("rate_limit");
-  assert.ok(calls.every((c) => c.length > 0) && calls.length <= Math.ceil(yearsSince2019() / 4));
+  const asked = calls.flat();
+  assert.equal(new Set(asked).size, asked.length, "a year was asked for twice");
+});
+
+test("does not hold up the yearly totals for the repository list", { timeout: 2_000 }, async () => {
+  stubGitHub(tenPerYear);
+  const answer = globalThis.fetch;
+  let yearsAsked!: () => void;
+  const untilYearsAsked = new Promise<void>((resolve) => (yearsAsked = resolve));
+  globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    const body = String(init?.body);
+    if (body.includes("from:")) yearsAsked();
+    if (body.includes("repositories(")) await untilYearsAsked; // never answered if it is waited for
+    return answer(url, init);
+  }) as typeof fetch;
+  assert.equal((await fetchSignals("mona")).total_contributions_lifetime, 10 * yearsSince2019());
 });
 
 test("tells a dead token, throttling and an unknown user apart", async () => {
