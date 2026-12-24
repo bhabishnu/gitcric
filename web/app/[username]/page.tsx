@@ -45,7 +45,7 @@ function logScoutFailure(username: string, e: unknown) {
     console.error(
       `${tag} kind=auth login=${username} status=${e.status} — GITHUB_TOKEN IS INVALID, EXPIRED OR REVOKED. ` +
         `This is NOT rate limiting. Rotate the token: Vercel → gitcric → Settings → Environment Variables → ` +
-        `GITHUB_TOKEN (classic PAT, scope read:user), then redeploy. Detail: ${e.message}`,
+        `GITHUB_TOKEN (classic PAT, no scopes), then redeploy. Detail: ${e.message}`,
     );
     return;
   }
