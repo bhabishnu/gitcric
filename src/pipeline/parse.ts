@@ -111,6 +111,11 @@ export function parseMatch(raw: unknown, bucket: FormatBucket, gendersAllowed: s
       if (id) get(id).matches = 1;
     }
   }
+  /** The fielder's id, or undefined for a substitute who was not playing. */
+  const fielderId = (f: any): string | undefined => {
+    const id = f?.substitute ? undefined : resolve(f?.name);
+    return id && byId.has(id) ? id : undefined;
+  };
 
   // ── ball-by-ball ──
   const innings: any[] = Array.isArray(match.innings) ? match.innings : [];
@@ -173,25 +178,28 @@ export function parseMatch(raw: unknown, bucket: FormatBucket, gendersAllowed: s
             get(bowlerId).wickets += 1;
             bowlerWkts.set(bowlerId, (bowlerWkts.get(bowlerId) ?? 0) + 1);
           }
-          if (outId && !NON_DISMISSAL_KINDS.has(kind)) dismissed.add(outId);
+          if (outId && !NON_DISMISSAL_KINDS.has(kind)) {
+            dismissed.add(outId);
+            batted.add(outId); // run out or timed out before facing a ball is still an innings
+          }
 
-          // fielding credit
+          // fielding credit, for the eleven only: a substitute's catch is nobody's career stat
           const fielders: any[] = Array.isArray(w.fielders) ? w.fielders : [];
           if (kind === "caught and bowled") {
             if (bowlerId) get(bowlerId).catches += 1;
           } else if (kind === "caught") {
             for (const f of fielders) {
-              const fid = resolve(f?.name);
+              const fid = fielderId(f);
               if (fid) get(fid).catches += 1;
             }
           } else if (kind === "stumped") {
             for (const f of fielders) {
-              const fid = resolve(f?.name);
+              const fid = fielderId(f);
               if (fid) get(fid).stumpings += 1;
             }
           } else if (kind === "run out") {
             for (const f of fielders) {
-              const fid = resolve(f?.name);
+              const fid = fielderId(f);
               if (fid) get(fid).runOuts += 1; // multi-fielder run-outs: each credited
             }
           }
