@@ -8,7 +8,7 @@ the real cricketer of your equal in each format.
 
 - **Scoring** (`lib/scoring`) is a re-axing of [GitFut](https://github.com/Younesfdj/gitfut)'s
   engine to cricket's six axes (BAT/POW/BWL/ECO/FLD/IMP): raw → within-profile
-  z-score → tension pairs → spike → role-weighted OVR (cap 85) → legacy gate. The
+  z-score → tension pairs → spike → role-weighted OVR (cap 84) → legacy gate. The
   dials in `lib/scoring/constants.ts` are tuned so user OVRs land on the SAME
   compressed scale as the cricketer DB (empty <50 · casual 55–70 · solid 70–83 ·
   strong OSS 84–90 · torvalds 93–97 · 99 unreachable).

@@ -74,10 +74,10 @@ SHAPE tells the story, like a striker's low DEF.
   signal. Raise `k` to shrink harder toward the median, lower it to trust raw
   numbers more.
 
-- **Stat mapping cooling (`STAT_FLOOR = 30`, `STAT_CEIL = 94`).** A percentile is
+- **Stat mapping cooling (`STAT_FLOOR = 40`, `STAT_CEIL = 96`).** A percentile is
   mapped linearly onto a stat: `stat = FLOOR + (CEIL − FLOOR)·percentile`. The
   ceiling sits well below 99 on purpose, so even a 99th-percentile metric lands in
-  the low 90s, not 96–99. This is what keeps the six stats — and therefore OVRs —
+  the mid 90s, not 98–99. This is what keeps the six stats — and therefore OVRs —
   spread across a wide range instead of all clustering at the top; only the
   greatness band can carry a card into the high 90s. Raise the ceiling to warm the
   whole scale, lower it to cool/compress it.
@@ -144,8 +144,8 @@ merged  = cricsheet_aggregate + pre2000            # = career total, each match 
 ```
 
 - **Spanning** players (Tendulkar Test 82→200, ODI 146→463) keep Cricsheet's rich
-  post-2000 ball-by-ball and gain the pre-2000 remainder — greatness/longevity
-  finally opens (Tendulkar ODI 97→99, Lara Test 83→98, Gilchrist Test 82→94).
+  post-2000 ball-by-ball and gain the pre-2000 remainder, so the greatness band
+  finally opens for them.
 - **Post-2000-only** players are untouched: `max(0, …)` + a debut-year gate mean
   Kohli / SKY / Bumrah keep identical match counts (small OVR drift is only the
   re-percentiling against the now-stronger population).
