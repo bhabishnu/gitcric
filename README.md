@@ -54,7 +54,7 @@ can fill in about yourself.
 |------|-----------------|---------------|
 | **BAT** | Batting | total stars earned, weighted by your biggest repo |
 | **POW** | Power | contributions in the last year — raw velocity |
-| **BWL** | Bowling | pull requests opened on other people's repos, issues closed |
+| **BWL** | Bowling | pull requests and issues opened in the last year |
 | **ECO** | Economy | focus: how concentrated your stars are, how tight your language stack is, how many PRs you actually land vs open |
 | **FLD** | Fielding | code reviews, plus followers |
 | **IMP** | Impact | lifetime contributions and how many years you've been active |

@@ -167,9 +167,9 @@ function scoutReport(s: Signals): ScoutLine[] {
   return [
     { label: "Stars earned", value: fmt(s.total_stars_owned), fill: bar(s.total_stars_owned, 4), axis: "BAT" },
     { label: "Top repo reach", value: fmt(s.max_repo_stars), fill: bar(s.max_repo_stars, 4), axis: "BAT" },
-    { label: "Commits (yr)", value: fmt(s.recent_contributions), fill: bar(s.recent_contributions, 3.4), axis: "POW" },
-    { label: "PRs merged", value: fmt(s.prs_to_others), fill: bar(s.prs_to_others, 2.6), axis: "BWL" },
-    { label: "Issues closed", value: fmt(s.issues_closed), fill: bar(s.issues_closed, 2.6), axis: "BWL" },
+    { label: "Contributions (yr)", value: fmt(s.recent_contributions), fill: bar(s.recent_contributions, 3.4), axis: "POW" },
+    { label: "PRs opened (yr)", value: fmt(s.prs_to_others), fill: bar(s.prs_to_others, 2.6), axis: "BWL" },
+    { label: "Issues opened (yr)", value: fmt(s.issues_closed), fill: bar(s.issues_closed, 2.6), axis: "BWL" },
     { label: "Focus", value: `${Math.round(focus(s) * 100)}%`, fill: focus(s), axis: "ECO" },
     { label: "Code reviews", value: fmt(s.reviews), fill: bar(s.reviews, 2.4), axis: "FLD" },
     { label: "Followers", value: fmt(s.followers), fill: bar(s.followers, 3.5), axis: "FLD" },
