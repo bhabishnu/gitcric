@@ -6,7 +6,8 @@ import { CardExperience } from "../../../components/CardExperience";
 
 // Cricketer permalink: their card across every format they qualify in.
 export default async function PlayerPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  // Next leaves the ":" in ids like "hist:viv-richards" encoded.
+  const id = decodeURIComponent((await params).id);
   const segments = buildPlayerSegments(id, PLAYER_INDEX);
   if (segments.length === 0) notFound();
 
