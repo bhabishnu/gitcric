@@ -30,6 +30,22 @@ A full men's international + IPL run aggregates in a few minutes; **re-runs are
 incremental** — only match files not already in `processed_matches` are parsed,
 so a second `ingest` recomputes calibration/OVR in under a second.
 
+### Refresh the live cards
+
+Match files are cached, so clear the old ones and the database to pick up new matches,
+then regenerate what the web app ships:
+
+```bash
+rm -rf data/raw data/gitcric.db*
+npm run ingest && npm run verify
+cd web
+npx tsx scripts/derive-teams.ts   # nations and latest IPL teams
+npm run export-data               # writes web/gen/
+```
+
+Only men's matches are rated (`GENDERS` in `src/config/calibration.ts`), so the number of
+matches used is lower than the number of files downloaded.
+
 ## The data contract
 
 The scoring engine depends on the TYPE, never on pipeline internals. It imports:
