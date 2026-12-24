@@ -15,6 +15,11 @@
     "calibrate": "tsx scripts/calibrate.ts",
     "match-check": "tsx scripts/match-check.ts"
   },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
+  },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "html-to-image": "^1.11.13",
