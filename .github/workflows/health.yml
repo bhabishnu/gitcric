@@ -1,0 +1,22 @@
+name: Live site health
+
+# gitcric.dev cannot score anyone without a working GitHub token, and an expired
+# one looks like an ordinary error to visitors. A failed run emails the owner.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'bhabishnu/gitcric'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the live site whether its GitHub token works
+        run: |
+          curl --silent --show-error --fail-with-body --location \
+            --max-time 20 --retry 3 --retry-delay 20 --retry-all-errors \
+            https://gitcric.dev/api/health

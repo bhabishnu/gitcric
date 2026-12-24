@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      # The web scripts import the pipeline's source, so both need installing.
+      - run: npm ci
+      - run: npm ci
+        working-directory: web
+      - name: Typecheck pipeline
+        run: npm run typecheck
+      # First, because it generates the Next.js types the web typecheck reads.
+      - name: Build web app
+        run: npm run build
+        working-directory: web
+      - name: Typecheck web app
+        run: npm run typecheck
+        working-directory: web
+      - name: Test
+        run: npm test
+        working-directory: web
+      - name: Check card copy
+        run: npm run copy-check
+        working-directory: web

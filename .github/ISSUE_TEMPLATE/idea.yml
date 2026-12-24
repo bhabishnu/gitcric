@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest a feature or a change to how ratings work
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why?
+      description: For a rating change, name an account it scores unfairly today.
+    validations:
+      required: true

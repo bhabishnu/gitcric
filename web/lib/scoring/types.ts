@@ -25,10 +25,12 @@ export interface Signals {
   active_days_recent: number;
   active_years: number;
   total_contributions_lifetime: number;
+  /** PRs opened in the last year, to any repo including their own (GitFut's name). */
   prs_to_others: number;
   prs_merged_lifetime: number;
   prs_opened_lifetime: number;
   reviews: number;
+  /** Issues OPENED in the last year (GitFut's name). */
   issues_closed: number;
   recent_commits: number;
   recent_spike: boolean;

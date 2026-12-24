@@ -29,10 +29,14 @@ npm run dev
 ```
 
 Scripts: `npm run export-data` (DB → JSON), `npm run calibrate [login…]` (scoring
-trail), `npm run match-check [login…]` (twin validation), `npm run typecheck`.
+trail), `npm run match-check [login…]` (twin validation), `npm run typecheck`,
+`npm test`.
 
 ## Deploy (Vercel)
 
 Set the project **root directory** to `web/`, add `GITHUB_TOKEN` as an env var.
-`gen/*.json` is committed, so the build needs no database. Each username card is
-ISR-cached 6h; the GitHub GraphQL fetch is cached at the fetch layer.
+`gen/*.json` is committed, so the build needs no database. A finished scout is
+cached for 6h (`lib/github/cached.ts`); a failed one never is.
+
+`/api/health` answers 503 when the token is missing, dead or within two weeks of
+expiring. `.github/workflows/health.yml` checks it every day.

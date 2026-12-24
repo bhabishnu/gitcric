@@ -52,8 +52,9 @@ async function graphql<T>(query: string, variables: Record<string, unknown>, dea
       },
       body: JSON.stringify({ query, variables }),
       signal: AbortSignal.timeout(timeoutMs),
-      // Cache at the fetch layer; the route adds its own revalidation.
-      next: { revalidate: 60 * 60 * 6 },
+      // Never cached here: GraphQL errors arrive as HTTP 200, which Next would
+      // store. Finished scouts are cached instead — see ./cached.ts.
+      cache: "no-store",
     });
   } catch (e) {
     // token() throws its own classified error from inside this try — don't
@@ -182,6 +183,36 @@ interface ProfileData {
   } | null;
 }
 
+type YearWindow = { from: string; to: string };
+
+async function requestYears(login: string, windows: YearWindow[], deadline: number): Promise<number[]> {
+  const { user } = await graphql<{
+    user: Record<string, { contributionCalendar?: { totalContributions?: number } } | null>;
+  }>(yearsBatchQuery(windows), { login }, deadline);
+  return windows.map((w, i) => {
+    const n = user[`y${i}`]?.contributionCalendar?.totalContributions;
+    // A missing year is a failed read, not a year without contributions.
+    if (typeof n !== "number") throw new GitHubError(`no contribution data for ${w.from.slice(0, 4)}`, 502);
+    return n;
+  });
+}
+
+/**
+ * Contributions per year for one batch. A batch that fails is retried a year at
+ * a time — the usual cause is GitHub giving up on a heavy query, and single years
+ * are far lighter. If that fails too the scout fails: counting the years as zero
+ * would hand someone a wrong, lower rating with nothing to say so.
+ */
+async function fetchYearBatch(login: string, batch: YearWindow[], deadline: number): Promise<number[]> {
+  try {
+    return await requestYears(login, batch, deadline);
+  } catch (e) {
+    const hopeless = e instanceof GitHubError && (e.kind === "auth" || e.kind === "rate_limit");
+    if (hopeless || Date.now() >= deadline) throw e;
+    return (await Promise.all(batch.map((w) => requestYears(login, [w], deadline)))).flat();
+  }
+}
+
 /** now-anchored so results are deterministic within a build/ISR window. */
 function yearWindows(createdAt: string, nowISO: string): { from: string; to: string }[] {
   const startYear = new Date(createdAt).getUTCFullYear();
@@ -228,20 +259,12 @@ export async function fetchSignals(login: string): Promise<Signals> {
     if (r.pushedAt) activeYearSet.add(new Date(r.pushedAt).getUTCFullYear());
   }
 
-  // lifetime contributions: sum per-year calendars, batched into few requests
-  // and best-effort (a failed batch contributes 0 rather than failing the card).
+  // lifetime contributions: sum per-year calendars, a few years per request and
+  // the requests in parallel — fast, and well within the concurrency limits.
   const windows = yearWindows(user.createdAt ?? nowISO, nowISO);
-  const batches: { from: string; to: string }[][] = [];
+  const batches: YearWindow[][] = [];
   for (let i = 0; i < windows.length; i += LIFETIME_BATCH) batches.push(windows.slice(i, i + LIFETIME_BATCH));
-  // few requests (aliased years) run in parallel — fast and well within limits.
-  const batchResults = await Promise.all(
-    batches.map((batch) =>
-      graphql<{ user: Record<string, { contributionCalendar: { totalContributions: number } }> }>(yearsBatchQuery(batch), { login })
-        .then((d) => batch.map((_, j) => d.user?.[`y${j}`]?.contributionCalendar?.totalContributions ?? 0))
-        .catch(() => batch.map(() => 0)),
-    ),
-  );
-  const years = batchResults.flat();
+  const years = (await Promise.all(batches.map((batch) => fetchYearBatch(login, batch, deadline)))).flat();
   const cc = user.contributionsCollection ?? {
     totalCommitContributions: 0,
     totalPullRequestContributions: 0,

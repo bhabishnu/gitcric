@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { fetchSignals, GitHubError } from "../../lib/github/client";
+import { GitHubError } from "../../lib/github/client";
+import { getSignals } from "../../lib/github/cached";
+import { parseLogin } from "../../lib/github/login";
 import { buildUserCard } from "../../lib/scoring/engine";
 import { pickTwins } from "../../lib/match/matcher";
 import { PLAYER_INDEX } from "../../lib/data";
@@ -12,14 +14,13 @@ import Link from "next/link";
 // NOTE: currently INERT. This route calls headers() (for shareUrl), which opts
 // it into fully dynamic rendering, so the ISR page cache never engages —
 // responses carry `cache-control: no-store` and x-vercel-cache: MISS. What
-// actually spares GitHub is the fetch-level Data Cache in lib/github/client.ts
-// (same 6h window), which is why warm hits still return in ~0.4s. Left in place
+// actually spares GitHub is the Data Cache entry in lib/github/cached.ts (same
+// 6h window), which is why warm hits still return in ~0.4s. Left in place
 // deliberately: if headers() ever goes, page-level ISR should resume at 6h.
 export const revalidate = 21600;
 
-async function load(usernameRaw: string) {
-  const username = usernameRaw.replace(/^@/, "").trim();
-  const signals = await fetchSignals(username);
+async function load(username: string) {
+  const signals = await getSignals(username);
   const you = buildUserCard(signals);
   // Seed on the CANONICAL login (GitHub logins are case-insensitive) so the same
   // person always gets the same twins regardless of typed case.
@@ -44,7 +45,7 @@ function logScoutFailure(username: string, e: unknown) {
     console.error(
       `${tag} kind=auth login=${username} status=${e.status} — GITHUB_TOKEN IS INVALID, EXPIRED OR REVOKED. ` +
         `This is NOT rate limiting. Rotate the token: Vercel → gitcric → Settings → Environment Variables → ` +
-        `GITHUB_TOKEN (classic PAT, scope read:user), then redeploy. Detail: ${e.message}`,
+        `GITHUB_TOKEN (classic PAT, no scopes), then redeploy. Detail: ${e.message}`,
     );
     return;
   }
@@ -65,7 +66,8 @@ function logScoutFailure(username: string, e: unknown) {
 }
 
 export default async function UserPage({ params }: { params: Promise<{ username: string }> }) {
-  const { username } = await params;
+  const username = parseLogin((await params).username);
+  if (!username) notFound();
 
   let data: Awaited<ReturnType<typeof load>>;
   try {
@@ -88,7 +90,7 @@ export default async function UserPage({ params }: { params: Promise<{ username:
   // A share intent has to publish a URL other people can open, so localhost and
   // preview deployments still hand out the canonical link.
   const shareOrigin = host === CANONICAL_HOST ? `https://${host}` : `https://${CANONICAL_HOST}`;
-  const shareUrl = `${shareOrigin}/${encodeURIComponent(username.replace(/^@/, ""))}`;
+  const shareUrl = `${shareOrigin}/${encodeURIComponent(username)}`;
 
   return (
     <main className="min-h-dvh">

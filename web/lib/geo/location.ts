@@ -46,22 +46,24 @@ export function flagForNation(nation: string | null): FlagCode | null {
 }
 
 /**
- * Needles per country, matched against a padded lowercase location string.
- * Order matters only where one country's needle could sit inside another's, so
- * the few genuinely ambiguous tokens are spelled out with their separators
- * (" ca ", " uk ") rather than left as bare substrings.
+ * Place names per country, matched as whole words (see flagForLocation), so
+ * "roma" is not found inside "Romania" nor "india" inside "Indiana". Add the
+ * longer name when a shorter one means somewhere else: "new mexico", "porto
+ * alegre", "cambridge, ma".
  */
 const LOCATION_RULES: [FlagCode, string[]][] = [
   // ── subcontinent ──────────────────────────────────────────────────────────
   ["IN", ["india", "bengaluru", "bangalore", "mumbai", "bombay", "delhi", "gurgaon", "gurugram",
     "noida", "hyderabad", "chennai", "madras", "pune", "kolkata", "calcutta", "ahmedabad",
-    "jaipur", "kerala", "kochi", "chandigarh", "indore", "lucknow", "bhubaneswar", "coimbatore"]],
+    "jaipur", "kerala", "kochi", "chandigarh", "indore", "lucknow", "bhubaneswar", "coimbatore",
+    "guwahati", "assam", "nagpur", "surat", "patna", "bhopal", "mysore", "mysuru", "goa"]],
   ["PK", ["pakistan", "karachi", "lahore", "islamabad", "rawalpindi", "peshawar"]],
   ["BD", ["bangladesh", "dhaka", "chittagong"]],
   ["LK", ["sri lanka", "colombo"]],
   ["NP", ["nepal", "kathmandu"]],
   // ── oceania / africa ──────────────────────────────────────────────────────
-  ["AU", ["australia", "sydney", "melbourne", "brisbane", "perth", "canberra", "adelaide"]],
+  ["AU", ["australia", "sydney", "melbourne", "brisbane", "perth", "canberra", "adelaide",
+    "new south wales", "queensland", "tasmania"]],
   ["NZ", ["new zealand", "auckland", "wellington", "christchurch"]],
   ["ZA", ["south africa", "johannesburg", "cape town", "pretoria", "durban"]],
   ["NG", ["nigeria", "lagos", "abuja"]],
@@ -95,10 +97,10 @@ const LOCATION_RULES: [FlagCode, string[]][] = [
   // England before the generic UK bucket: our card set has a distinct England flag.
   ["EN", ["england", "london", "manchester", "birmingham", "leeds", "bristol", "liverpool",
     "cambridge", "oxford", "brighton", "sheffield", "newcastle", "nottingham"]],
-  ["GB", ["united kingdom", " uk ", " u.k.", "britain", "wales", "cardiff", "belfast",
+  ["GB", ["united kingdom", "uk", "u.k.", "britain", "wales", "cardiff", "belfast",
     "northern ireland"]],
   // ── middle east ───────────────────────────────────────────────────────────
-  ["AE", ["united arab emirates", " uae ", "dubai", "abu dhabi"]],
+  ["AE", ["united arab emirates", "uae", "dubai", "abu dhabi"]],
   ["OM", ["oman", "muscat"]],
   ["IL", ["israel", "tel aviv", "jerusalem", "haifa"]],
   ["TR", ["turkey", "türkiye", "turkiye", "istanbul", "ankara", "izmir"]],
@@ -116,39 +118,78 @@ const LOCATION_RULES: [FlagCode, string[]][] = [
   ["PH", ["philippines", "manila", "cebu", "quezon city"]],
   // ── americas ──────────────────────────────────────────────────────────────
   ["CA", ["canada", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary",
-    "edmonton", "waterloo", "quebec", "québec"]],
+    "edmonton", "waterloo", "quebec", "québec", "ontario", "british columbia", "alberta",
+    "manitoba", "saskatchewan", "nova scotia"]],
   ["MX", ["mexico", "méxico", "mexico city", "guadalajara", "monterrey"]],
   ["BR", ["brazil", "brasil", "são paulo", "sao paulo", "rio de janeiro", "belo horizonte",
     "curitiba", "porto alegre", "brasilia", "brasília", "recife", "florianópolis", "florianopolis"]],
   ["AR", ["argentina", "buenos aires", "córdoba, argentina", "rosario"]],
   ["CO", ["colombia", "bogota", "bogotá", "medellin", "medellín"]],
   ["CL", ["chile", "santiago, chile", "valparaiso"]],
-  ["US", ["united states", " usa ", " u.s.", " u.s.a", "america", "new york", " nyc ",
-    "san francisco", " sf bay", "bay area", "silicon valley", "seattle", "boston", "austin",
-    "california", " ca ", " ny ", " tx ", " wa ", " ma ", "washington", "portland", "oregon",
-    "chicago", "los angeles", " la, ", "denver", "atlanta", "san diego", "san jose",
-    "mountain view", "palo alto", "sunnyvale", "cupertino", "redmond", "pittsburgh",
+  ["US", ["united states", "usa", "u.s.", "u.s.a", "america", "new york", "nyc",
+    "san francisco", "sf bay", "bay area", "silicon valley", "seattle", "boston", "austin",
+    "washington", "portland", "chicago", "los angeles", "denver", "atlanta", "san diego",
+    "san jose", "mountain view", "palo alto", "sunnyvale", "cupertino", "redmond", "pittsburgh",
     "philadelphia", "houston", "dallas", "miami", "phoenix", "minneapolis", "detroit",
-    "salt lake city", "ann arbor", "boulder", "raleigh", "durham, nc", "brooklyn",
-    "manhattan", "berkeley", "cambridge, ma", "new jersey", "virginia",
-    "colorado", "utah", "michigan", "wisconsin", "arizona", "nevada", "georgia, us"]],
+    "salt lake city", "ann arbor", "boulder", "raleigh", "durham, nc", "brooklyn", "manhattan",
+    "berkeley", "cambridge, ma", "indianapolis", "georgia, us",
+    // states — these also outrank a namesake city before them ("Dublin, California")
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut",
+    "delaware", "florida", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas",
+    "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota",
+    "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+    "new mexico", "north carolina", "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania",
+    "rhode island", "south carolina", "south dakota", "tennessee", "texas", "utah", "vermont",
+    "virginia", "wisconsin", "wyoming"]],
 ];
+
+const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** \b is ASCII-only, so word edges are spelled out for "são paulo" and friends. */
+const PLACES = LOCATION_RULES.flatMap(([code, names]) =>
+  names.map((name) => ({
+    code,
+    name,
+    re: new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, "gu"),
+  })),
+);
+
+/** State codes double as other things ("CA" is also Canada), so they only count
+ *  when no place name in the location matched. */
+const US_STATE_CODE = /(?:^|[\s,])(?:ca|ny|tx|wa|ma)(?:$|[\s,])|(?:^|\s)la,/;
+
+function countryIn(text: string): FlagCode | null {
+  let best: { code: FlagCode; end: number; length: number } | null = null;
+  let homeNation: FlagCode | null = null;
+  for (const { code, name, re } of PLACES) {
+    for (const m of text.matchAll(re)) {
+      if (code === "EN" || code === "SC") homeNation = code;
+      const end = m.index + name.length;
+      if (!best || end > best.end || (end === best.end && name.length > best.length)) {
+        best = { code, end, length: name.length };
+      }
+    }
+  }
+  // "London, UK" flies England's flag: the UK bucket is only for the rest.
+  if (best?.code === "GB" && homeNation) return homeNation;
+  if (best) return best.code;
+  return US_STATE_CODE.test(text) ? "US" : null;
+}
 
 /**
  * Best-effort GitHub location → country. Conservative by design: anything that
- * does not hit a curated needle returns null and the card simply shows no flag.
+ * does not hit a curated name returns null and the card simply shows no flag.
  *
- * The needle list is scanned in order and the FIRST country to match wins, so
- * the more specific buckets (England) sit above the broader ones (United
- * Kingdom). Matching is done on a space-padded lowercase string, which is what
- * lets two-letter needles like " ca " match "San Francisco, CA" without also
- * firing inside words such as "Canberra".
+ * Locations run from small to large ("London, Ontario, Canada"), so the LAST
+ * place named wins, and the longer name wins a tie ("northern ireland" over
+ * "ireland"). Someone listing several homes ("Berlin / NYC") gets the first.
  */
 export function flagForLocation(location: string | null): FlagCode | null {
   if (!location) return null;
-  const s = ` ${location.toLowerCase().replace(/[/|]/g, " ")} `;
-  for (const [code, needles] of LOCATION_RULES) {
-    if (needles.some((n) => s.includes(n))) return code;
+  const text = location.toLowerCase().replace(/\b(latin|south|central) america\b/g, " ");
+  for (const part of text.split(/[/|&]/)) {
+    const code = countryIn(part);
+    if (code) return code;
   }
   return null;
 }
