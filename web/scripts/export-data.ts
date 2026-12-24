@@ -20,6 +20,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GitCricStore } from "../../src/db/accessor.js";
 import { ALL_BUCKETS } from "../../src/config/competitions.js";
+import { HISTORICAL_META } from "../../src/config/historical.js";
 import type { FormatBucket, PlayerCardData } from "../../src/types/stats.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -109,7 +110,11 @@ function main() {
       intlCaps: n.intl,
       gformats: n.gformats,
       isAnchor: anchorIds.get(format_bucket)?.has(player_id) ?? false,
-      nation: identity[player_id]?.nation ?? null,
+      // Players from before Cricsheet have no matches to derive a team from.
+      nation:
+        identity[player_id]?.nation ??
+        (player_id.startsWith("hist:") ? HISTORICAL_META[card.name.toLowerCase()]?.nation : null) ??
+        null,
       lastIplTeam: identity[player_id]?.lastIplTeam ?? null,
     });
   }

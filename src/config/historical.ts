@@ -46,7 +46,7 @@ export interface HistoricalSource {
 
 /**
  * Sources are loaded in order; EARLIER sources take precedence (first-wins), so
- * the curated seed's rows win over any later file's duplicate. Fields the CSV
+ * the curated seed's row wins over a later file's row for the same player and format. Fields the CSV
  * lacks are derived from mapped rate columns (batting avg → innings/dismissals,
  * strike rate → balls faced, bowling avg → runs conceded, economy → balls
  * bowled); spans/stumpings a CSV doesn't carry come from HISTORICAL_META.
@@ -88,6 +88,8 @@ export const HISTORICAL_META: Record<
     cricinfoId?: string;
     spans?: Partial<Record<FormatBucket, [number, number]>>;
     stumpings?: Partial<Record<FormatBucket, number>>;
+    /** For players with no Cricsheet matches at all, whose team can't be derived. */
+    nation?: string;
   }
 > = {
   "alec stewart": { cricinfoId: "20372", spans: { test: [1990, 2003], odi: [1989, 2003] }, stumpings: { test: 14, odi: 15 } },
@@ -109,4 +111,27 @@ export const HISTORICAL_META: Record<
   "sourav ganguly": { cricinfoId: "28779", spans: { test: [1996, 2008], odi: [1992, 2007] } },
   "stephen fleming": { cricinfoId: "37000", spans: { test: [1994, 2008], odi: [1994, 2007] } },
   "shaun pollock": { cricinfoId: "46774", spans: { test: [1995, 2008], odi: [1996, 2008] } },
+  // The id joins careers a name can't: Cricsheet has Mahela as "DPMD", and nobody is
+  // matched by name alone in a format Cricsheet has no matches for (Warne's ODIs).
+  "anil kumble": { cricinfoId: "30176", spans: { odi: [1990, 2007] } },
+  "glenn mcgrath": { cricinfoId: "6565", spans: { odi: [1993, 2007] } },
+  "mahela jayawardene": { cricinfoId: "49289" },
+  "sanath jayasuriya": { cricinfoId: "49209", spans: { test: [1991, 2007] } },
+  "shane warne": { cricinfoId: "8166", spans: { odi: [1993, 2005] } },
+  "steve waugh": { cricinfoId: "8192", spans: { odi: [1986, 2002] } },
+  "waqar younis": { cricinfoId: "43543", spans: { test: [1989, 2003] } },
+  "wasim akram": { cricinfoId: "43547" },
+  // Careers that ended before Cricsheet's first match.
+  "allan border": { spans: { odi: [1979, 1994] }, nation: "Australia" },
+  "courtney walsh": { nation: "West Indies" },
+  "curtly ambrose": { nation: "West Indies" },
+  "dennis lillee": { nation: "Australia" },
+  "ian botham": { spans: { odi: [1976, 1992] }, nation: "England" },
+  "imran khan": { spans: { odi: [1974, 1992] }, nation: "Pakistan" },
+  "javed miandad": { spans: { odi: [1975, 1996] }, nation: "Pakistan" },
+  "kapil dev": { nation: "India" },
+  "malcolm marshall": { nation: "West Indies" },
+  "richard hadlee": { nation: "New Zealand" },
+  "sunil gavaskar": { spans: { odi: [1974, 1987] }, nation: "India" },
+  "viv richards": { nation: "West Indies" },
 };
