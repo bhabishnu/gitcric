@@ -72,8 +72,11 @@ export default async function OG({ params }: { params: Promise<{ username: strin
     const twins = pickTwins(card.ovr, card.login, PLAYER_INDEX);
     const t = twins.odi ?? twins.test ?? twins.t20i ?? twins.ipl;
     if (t) twinLine = `plays like ${t.name}`;
-  } catch {
-    /* fall back to a minimal card */
+  } catch (e) {
+    // An unknown user gets the minimal card. Anything else is GitHub or the token
+    // failing: answer with an error, because an image of an empty card would be
+    // kept and shown by every site that unfurled the link in the meantime.
+    if (!(e instanceof GitHubError && e.kind === "not_found")) throw e;
   }
 
   const f = TIERS[tier] ?? TIERS.bronze;
@@ -128,6 +131,10 @@ export default async function OG({ params }: { params: Promise<{ username: strin
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      // next/og defaults to a year, immutable — but a rating moves with the profile.
+      headers: { "Cache-Control": "public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400" },
+    },
   );
 }
