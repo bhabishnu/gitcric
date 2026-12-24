@@ -88,7 +88,7 @@ twelve months, which is why 99 is effectively unreachable and even 96 is rare.
 
 The point of the cap is the twins. User OVRs are calibrated onto the *same* 40–99
 scale as the real cricketers in the database, so "you're a 94" and "Muralitharan is
-a 92" are the same sentence. Without that, matching you to a cricketer would be
+a 92 in ODIs" are the same sentence. Without that, matching you to a cricketer would be
 decoration. With it, it's a lookup.
 
 The cricketer side is stricter still: peak caps at 88, the greatness band runs
