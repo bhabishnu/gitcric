@@ -136,17 +136,23 @@ console.log("\n─────────────────────�
 {
   const t = bumrah.test;
   const tt = bumrah.t20i;
-  // After the tier-compression pass, the "elite / very-good international" band is
-  // 84-89; Bumrah's Test/IPL sit in the great tier (90+) and his weakest format
-  // (T20I, mid bowling percentiles) lands at the elite-band floor.
+  // T20I is his weakest format and ratings there are relative to a pool that grows
+  // every refresh, so a fixed number drifts even when he plays no worse. Elite means
+  // the top tenth of T20I bowlers.
+  const t20Bowlers = (
+    db
+      .prepare("SELECT ovr FROM player_format_stats WHERE format_bucket = 't20i' AND gated = 1 AND role = 'bowler'")
+      .all() as { ovr: number }[]
+  ).map((r) => r.ovr);
+  const better = tt ? t20Bowlers.filter((ovr) => ovr > tt.ovr).length : t20Bowlers.length;
   const eliteTest = !!t && t.ovr >= 88;
-  const eliteT20 = !!tt && tt.ovr >= 84;
+  const eliteT20 = !!tt && tt.role === "bowler" && better < t20Bowlers.length / 10;
   assert(
     "Bumrah elite in Test AND T20I (bowling-strike-rate-driven)",
     eliteTest && eliteT20,
     t && tt
       ? `Test OVR ${t.ovr} (BWL ${t.stats.BWL} from bowlSR pctl ${pct(t.metrics.bowlingSR.percentile)}, role ${t.role}); ` +
-          `T20I OVR ${tt.ovr} (BWL ${tt.stats.BWL}, ECO ${tt.stats.ECO} from econ pctl ${pct(tt.metrics.economy.percentile)}, role ${tt.role}).`
+          `T20I OVR ${tt.ovr}, number ${better + 1} of ${t20Bowlers.length} bowlers (BWL ${tt.stats.BWL}, ECO ${tt.stats.ECO} from econ pctl ${pct(tt.metrics.economy.percentile)}, role ${tt.role}).`
       : `missing card (Test=${!!t}, T20I=${!!tt}).`,
   );
 }

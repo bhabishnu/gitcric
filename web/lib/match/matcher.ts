@@ -19,7 +19,7 @@ import type { FormatBucket } from "../data";
  *   - Role variety across the four slots is still preferred, and applied BEFORE
  *     the sample so it can't be undone by it.
  *   - Deterministic: the same username always yields the same four twins, and a
- *     given user's twins are stable forever (the sort is a total order, so it
+ *     given user's twins only move when the data does (the sort is a total order, so it
  *     never depends on the index's incidental row order).
  */
 
@@ -123,7 +123,7 @@ export function pickTwins(
 
     // Rank by fame so the sampling bag is entirely recognizable. The id tiebreak
     // makes this a TOTAL order: the bag never depends on the index's row order,
-    // which is what lets a user's twins be stable forever.
+    // which is what keeps a user's twins stable until the data changes.
     const ranked = [...window].sort(
       (a, b) =>
         b.matches - a.matches || // more career matches (more famous)
