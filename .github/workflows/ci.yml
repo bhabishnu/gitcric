@@ -8,8 +8,9 @@ on:
 permissions:
   contents: read
 
+# A new push replaces the older run on a pull request, but every commit on main gets its own.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -32,8 +33,9 @@ jobs:
       - name: Typecheck pipeline
         run: npm run typecheck
       # First, because it generates the Next.js types the web typecheck reads.
+      # The build downloads fonts from Google, which can fail briefly, so it gets a second try.
       - name: Build web app
-        run: npm run build
+        run: npm run build || npm run build
         working-directory: web
       - name: Typecheck web app
         run: npm run typecheck
