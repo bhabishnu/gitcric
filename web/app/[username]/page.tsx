@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { fetchSignals, GitHubError } from "../../lib/github/client";
+import { GitHubError } from "../../lib/github/client";
+import { getSignals } from "../../lib/github/cached";
 import { buildUserCard } from "../../lib/scoring/engine";
 import { pickTwins } from "../../lib/match/matcher";
 import { PLAYER_INDEX } from "../../lib/data";
@@ -12,14 +13,14 @@ import Link from "next/link";
 // NOTE: currently INERT. This route calls headers() (for shareUrl), which opts
 // it into fully dynamic rendering, so the ISR page cache never engages —
 // responses carry `cache-control: no-store` and x-vercel-cache: MISS. What
-// actually spares GitHub is the fetch-level Data Cache in lib/github/client.ts
-// (same 6h window), which is why warm hits still return in ~0.4s. Left in place
+// actually spares GitHub is the Data Cache entry in lib/github/cached.ts (same
+// 6h window), which is why warm hits still return in ~0.4s. Left in place
 // deliberately: if headers() ever goes, page-level ISR should resume at 6h.
 export const revalidate = 21600;
 
 async function load(usernameRaw: string) {
   const username = usernameRaw.replace(/^@/, "").trim();
-  const signals = await fetchSignals(username);
+  const signals = await getSignals(username);
   const you = buildUserCard(signals);
   // Seed on the CANONICAL login (GitHub logins are case-insensitive) so the same
   // person always gets the same twins regardless of typed case.

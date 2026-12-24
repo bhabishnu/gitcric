@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { fetchSignals } from "../../lib/github/client";
+import { getSignals } from "../../lib/github/cached";
 import { buildUserCard } from "../../lib/scoring/engine";
 import { pickTwins } from "../../lib/match/matcher";
 import { PLAYER_INDEX } from "../../lib/data";
@@ -60,7 +60,7 @@ export default async function OG({ params }: { params: Promise<{ username: strin
 
   try {
     const clean = username.replace(/^@/, "");
-    const card = buildUserCard(await fetchSignals(clean));
+    const card = buildUserCard(await getSignals(clean));
     ovr = card.ovr;
     surname = card.login.toUpperCase();
     role = ROLE_LABEL[card.role] ?? card.role.toUpperCase();

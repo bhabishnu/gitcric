@@ -34,5 +34,5 @@ trail), `npm run match-check [login…]` (twin validation), `npm run typecheck`.
 ## Deploy (Vercel)
 
 Set the project **root directory** to `web/`, add `GITHUB_TOKEN` as an env var.
-`gen/*.json` is committed, so the build needs no database. Each username card is
-ISR-cached 6h; the GitHub GraphQL fetch is cached at the fetch layer.
+`gen/*.json` is committed, so the build needs no database. A finished scout is
+cached for 6h (`lib/github/cached.ts`); a failed one never is.
