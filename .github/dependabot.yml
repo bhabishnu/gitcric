@@ -3,9 +3,15 @@ updates:
   - package-ecosystem: npm
     directories: ["/", "/web"]
     schedule: { interval: monthly }
+    commit-message: { prefix: chore }
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Major versions are upgraded by hand: they often need code changes.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    commit-message: { prefix: ci }
