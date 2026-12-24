@@ -4,6 +4,12 @@ Your GitHub, rated out of 99 — as a cricket card.
 
 **Live:** https://gitcric.dev
 
+[![CI](https://github.com/bhabishnu/gitcric/actions/workflows/ci.yml/badge.svg)](https://github.com/bhabishnu/gitcric/actions/workflows/ci.yml)
+
+Type a GitHub username and get a card, then meet the real cricketer you'd be in Tests,
+ODIs, T20Is and the IPL. Behind it is a rating engine built from 10,821 matches of
+ball-by-ball cricket data, so the player you're matched with has earned their number too.
+
 <p align="center">
   <img src="web/public/readme/showcase.png" width="880" alt="Torvalds, Rauchg, Sindresorhus, Knadh and Soumith as GitCric cricket cards" />
 </p>
@@ -13,25 +19,6 @@ Your GitHub, rated out of 99 — as a cricket card.
 https://github.com/user-attachments/assets/487daac1-dd5d-4747-b2f1-021063ac6b8c
 
 *26-second demo — scouting a profile, format switching, and the card download.*
-
-## Run locally
-
-```bash
-git clone https://github.com/bhabishnu/gitcric.git
-cd gitcric/web
-npm install
-npm run dev
-```
-
-Then open http://localhost:3000.
-
-A GitHub token is optional but recommended for higher rate limits — create `web/.env.local`
-containing `GITHUB_TOKEN=ghp_yourtoken`. The token needs no scopes (it reads public data
-only) and never reaches the client.
-
-The app runs entirely on prebuilt static data in [`web/gen/`](web/gen/) — no database and
-no data pipeline setup is needed to run the web app. (The [`src/`](src/) ETL only matters
-for regenerating cricketer data.)
 
 ## Scout your own
 
@@ -44,6 +31,33 @@ and the cricketer you'd be — toggle **Test · ODI · T20I · IPL** to meet a d
 twin in each format. Kohli in T20Is doesn't mean Kohli in Tests.
 
 The card also flies your flag, read from your GitHub location, and marks your top language — both pulled off the profile, same as the numbers.
+
+## The cricket half
+
+GitHub hands you clean numbers. Cricket doesn't, so every rating here is worked out from
+raw data. A TypeScript pipeline reads 10,821 matches from [Cricsheet](https://cricsheet.org)
+and turns them into 2,698 cards for 1,684 cricketers, one for each format they qualify in.
+
+- **Formats are separate worlds.** A player is only measured against others in the same
+  format, because a great T20 strike rate means nothing in a Test.
+- **Careers that started before the data did.** Cricsheet's records begin around 2000,
+  which leaves Tendulkar with 82 of his 200 Tests. A second source fills in the missing
+  years without counting any match twice.
+- **Small samples don't get a card.** You need 8 Tests, 17 ODIs, 25 T20Is or 20 IPL
+  matches, which is what stops a two-cap wonder turning up as your twin.
+- **Specialists are judged on their job.** A bowler's rating comes mostly from bowling,
+  so batting at eleven costs next to nothing.
+
+The result ships as static JSON, so nothing queries a database when you open a card.
+The full method is in [`docs/pipeline.md`](docs/pipeline.md).
+
+Twins are drawn from cricketers with a card in at least two formats, within 3 OVR of you
+(4 at the top, where the pool thins). The pick is seeded on your username, so your card
+only changes when your rating does.
+
+534 player photos come from Wikimedia Commons under free licences, credited in
+[`web/public/players/CREDITS.md`](web/public/players/CREDITS.md). Where Commons has
+nothing usable, the card falls back to a monogram rather than ship something wrong.
 
 ## How the scouting works
 
@@ -90,24 +104,32 @@ The header line above the card names it differently — **ON THE FRINGE**, **IN 
 SQUAD**, **CAPTAIN'S PICK**, **GENERATIONAL** — because a tier is a material and a
 selection is a verdict, and they're not the same thing.
 
-## Under the hood
+## Run locally
 
-1,684 cricketers, 2,698 format cards, built from [Cricsheet](https://cricsheet.org)
-ball-by-ball data through a SQLite pipeline that lands as static JSON in the web app.
-Nothing queries a database at request time. Qualification gates keep the pool honest
-— 8 Tests, 17 ODIs, 25 T20Is, 20 IPL matches, below which you don't get a card at all,
-which is what stops a two-cap wonder turning up as your twin.
+```bash
+git clone https://github.com/bhabishnu/gitcric.git
+cd gitcric/web
+npm install
+npm run dev
+```
 
-Twins are drawn from cricketers gated in at least two formats, sampled within ±3 OVR
-of you (±4 up at the top, where the pool thins), seeded on your username so your card
-never reshuffles.
+Then open http://localhost:3000.
 
-335 player photos come from Wikimedia Commons under free licences, credited in
-[`web/public/players/CREDITS.md`](web/public/players/CREDITS.md). Where Commons has
-nothing usable, the card falls back to a monogram rather than ship something wrong.
+The landing page works straight away. Scouting a profile needs a GitHub token: create a
+[classic one](https://github.com/settings/tokens/new) with no scopes ticked and put it in
+`web/.env.local` as `GITHUB_TOKEN=your_token`. It only reads public data and never reaches
+the browser.
 
-**Built with** Next.js 15 · TypeScript · Tailwind v4 · Barlow Condensed & JetBrains Mono,
-plus the SQLite → static-JSON data pipeline in [`src/`](src/).
+The app runs entirely on prebuilt static data in [`web/gen/`](web/gen/) — no database and
+no data pipeline setup is needed to run the web app. (The [`src/`](src/) ETL only matters
+for regenerating cricketer data.)
+
+**Built with** Next.js 15 · TypeScript · Tailwind v4 · SQLite for the pipeline.
+
+## Contributing
+
+Wrong flag, odd rating, missing photo? [Open an issue](https://github.com/bhabishnu/gitcric/issues/new/choose).
+To send a fix, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credit
 
