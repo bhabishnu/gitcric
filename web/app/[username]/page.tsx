@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { GitHubError } from "../../lib/github/client";
 import { getSignals } from "../../lib/github/cached";
+import { parseLogin } from "../../lib/github/login";
 import { buildUserCard } from "../../lib/scoring/engine";
 import { pickTwins } from "../../lib/match/matcher";
 import { PLAYER_INDEX } from "../../lib/data";
@@ -18,8 +19,7 @@ import Link from "next/link";
 // deliberately: if headers() ever goes, page-level ISR should resume at 6h.
 export const revalidate = 21600;
 
-async function load(usernameRaw: string) {
-  const username = usernameRaw.replace(/^@/, "").trim();
+async function load(username: string) {
   const signals = await getSignals(username);
   const you = buildUserCard(signals);
   // Seed on the CANONICAL login (GitHub logins are case-insensitive) so the same
@@ -66,7 +66,8 @@ function logScoutFailure(username: string, e: unknown) {
 }
 
 export default async function UserPage({ params }: { params: Promise<{ username: string }> }) {
-  const { username } = await params;
+  const username = parseLogin((await params).username);
+  if (!username) notFound();
 
   let data: Awaited<ReturnType<typeof load>>;
   try {
@@ -89,7 +90,7 @@ export default async function UserPage({ params }: { params: Promise<{ username:
   // A share intent has to publish a URL other people can open, so localhost and
   // preview deployments still hand out the canonical link.
   const shareOrigin = host === CANONICAL_HOST ? `https://${host}` : `https://${CANONICAL_HOST}`;
-  const shareUrl = `${shareOrigin}/${encodeURIComponent(username.replace(/^@/, ""))}`;
+  const shareUrl = `${shareOrigin}/${encodeURIComponent(username)}`;
 
   return (
     <main className="min-h-dvh">

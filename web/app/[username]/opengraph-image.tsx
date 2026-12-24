@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
+import { GitHubError } from "../../lib/github/client";
 import { getSignals } from "../../lib/github/cached";
+import { parseLogin } from "../../lib/github/login";
 import { buildUserCard } from "../../lib/scoring/engine";
 import { pickTwins } from "../../lib/match/matcher";
 import { PLAYER_INDEX } from "../../lib/data";
@@ -49,9 +51,9 @@ function shieldDataUri(f: { a: string; b: string; line: string }): string {
 
 /** The card on the graphite background — the shareable OG. */
 export default async function OG({ params }: { params: Promise<{ username: string }> }) {
-  const { username } = await params;
+  const login = parseLogin((await params).username);
   let ovr = 0;
-  let surname = username.replace(/^@/, "").toUpperCase();
+  let surname = (login ?? "gitcric").toUpperCase();
   let role = "";
   let tier = "bronze";
   let blurb = "your GitHub, as a cricket card";
@@ -59,8 +61,8 @@ export default async function OG({ params }: { params: Promise<{ username: strin
   let stats: Record<string, number> = {};
 
   try {
-    const clean = username.replace(/^@/, "");
-    const card = buildUserCard(await getSignals(clean));
+    if (!login) throw new GitHubError("not a GitHub login", 404, "not_found");
+    const card = buildUserCard(await getSignals(login));
     ovr = card.ovr;
     surname = card.login.toUpperCase();
     role = ROLE_LABEL[card.role] ?? card.role.toUpperCase();
