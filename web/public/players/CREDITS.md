@@ -19,6 +19,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | AB Agarkar | Bollywood Hungama | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAjit%20Agarkar.jpg) |
 | AB de Villiers | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAB%20de%20Villiers%20glove.jpg) |
 | Abdul Razzaq | Charaka Ranasinghe | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARazzaq.jpg) |
+| Abdullah Shafique | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3AAbdullah%20Shafique%20playing%20for%20Yorkshire.jpg) |
 | Abdur Razzak | Nev1 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAdbur%20Razzak%20bowling%202010.jpg) |
 | Abdur Rehman | Charaka Ranasinghe | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAbdur%20Rehman.jpg) |
 | Abu Jayed | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAbu%20Jayed%20Chowdhury%20(1).jpg) |
@@ -56,12 +57,14 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | B Bhandari | Punya | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3A%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A5%8B%E0%A4%A6%20%E0%A4%AD%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%BE%E0%A4%B0%E0%A5%80%201.jpg) |
 | B Kumar | Akshayparmar.gu | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABhuvneshwar%20kumar%20With%20Rashid%20Zirak%20(Bhuvneshwar%20Kumar%20cropped).jpg) |
 | B Lee | Unknown | CC BY-SA 2.5 | [Commons](https://commons.wikimedia.org/wiki/File%3ABrett%20lee.JPG) |
+| BA Carse | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A1%2024%20Brydon%20Carse.jpg) |
 | BA Stokes | NAPARAZZI | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABEN%20STOKES%20(11704837023)%20(cropped).jpg) |
 | Babar Azam | ICNA | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABabar%20azam%202023.jpg) |
 | BAW Mendis | Harrias | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMendis%20bowling.jpg) |
 | BB McCullum | Ben Sutherland from Crystal Palace, London, UK | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AEngland%20vs.%20New%20Zealand%202015%20(3)%20(McCullum%20further%20cropped).jpg) |
 | BC Lara | p_a_h | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ALord's%20Bicentenary%20Anniversary%20Match%20-%20Brian%20Lara%20(cropped).jpg) |
 | BCJ Cutting | Haley Jackson | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABen%20Cutting%20GABBA.jpg) |
+| BFW de Leede | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A1%2002%20Bas%20de%20Leede.jpg) |
 | BJ Haddin | DXR | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3ABrad%20Haddin%20at%20Test%202010.jpg) |
 | BJ Hodge | NAPARAZZI | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABrad%20Hodge%202008.jpg) |
 | BJ Watling | DXR | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABJ%20Watling%20as%20non-striker%2C%20Hamilton%20test%202010%2020100328%201.jpg) |
@@ -158,12 +161,14 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | GJ Maxwell | paddynapper | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AGlenn%20Maxwell%203.jpg) |
 | GO Jones | Blnguyen | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AGeraint%20Jones.jpg) |
 | GS Ballance | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A4%2002%20Gary%20Ballance.jpg) |
+| Gulsan Jha | Elison Pokhrel | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AGulshan-Jha.png) |
 | GW Flower | Stephen Turner at English Wikipedia | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AJefferson%20and%20Flower.jpg) |
 | H Hameed | Neb | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AScott%20bowland%20dismisses%20haseeb%20hameed.jpg) |
 | Habibul Bashar | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHabibul%20Bashar%20(1)%20(cropped).jpg) |
 | Harbhajan Singh | Bollywood Hungama | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHarbhajan%20Singh's%20Pepsi%20promotional%20event%20'Change%20The%20Game'.jpg) |
 | Haris Rauf | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A1%2053%20Haris%20Rauf.jpg) |
 | Haris Sohail | CRICKETNEXT | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHaris%20Sohail.png) |
+| Hasan Ali | A I MD hasan | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHasan%20ali%20(cropped).jpg) |
 | HC Brook | Dave Morton | PDM-owner | [Commons](https://commons.wikimedia.org/wiki/File%3AHarry%20Brook%20(51225504151)%20(cropped).jpg) |
 | HH Gibbs | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHerschelle%20Gibbs.jpg) |
 | HH Pandya | Prime Minister's Office | GODL-India | [Commons](https://commons.wikimedia.org/wiki/File%3AHardik%20Pandya%20in%20PMO%20New%20Delhi.jpg) |
@@ -173,7 +178,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | HM Nicholls | Tom Ackroyd | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHenry%20Nicholls%20double%20century%202023-03-18.jpg) |
 | HT Tector | Storm machine | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AHarry%20Tector%202022.jpg) |
 | I Sharma | Blnguyen | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AIshant%20Sharma%202.JPG) |
-| Ian Botham | Nic Redhead | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ASky%20Team.jpg) |
+| Ian Botham | Nic Redhead | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AIan%20Botham%20headshot.jpg) |
 | ID Blackwell | SGGH at English Wikipedia | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3ASomerset%20bowlers%20warming%20up.JPG) |
 | IE O'Brien | Benchill | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AIain%20O'Brien%2C%20Dunedin%2C%20NZ%2C%202009%201.jpg) |
 | IJL Trott | PaddyBriggs | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3AJonathan%20Trott1.jpg) |
@@ -181,6 +186,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | Imad Wasim | CRICKETNEXT | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AImad%20Wasim%201.jpg) |
 | Imam-ul-Haq | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A4%2012%20Imam-ul-Haq%20mugshot.jpg) |
 | Imran Farhat | Unknown | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3AImran%20farhat%20(cropped).jpg) |
+| Imran Khan | Stephan Röhl for Heinrich Böll Stiftung | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AKonferenz%20Pakistan%20und%20der%20Westen%20-%20Imran%20Khan%20(cropped).jpg) |
 | Imran Nazir | Lahore News HD | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AImran%20Nazir%20(02).jpg) |
 | Imran Tahir | Harrias | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AImran%20Tahir.jpg) |
 | Imrul Kayes | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AImrul%20Kayes%20(2).jpg) |
@@ -195,7 +201,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | JA Duffy | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A1%2001%20Jacob%20Duffy.jpg) |
 | JA Morkel | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAlbie%20Morkel%202.jpg) |
 | JA Rudolph | Mdcollins1984 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AJacques%20Rudolph%20crop.jpg) |
-| Javed Miandad | Koen Suyk / Anefo | CC0 | [Commons](https://commons.wikimedia.org/wiki/File%3ACricket%20Nederland%20tegen%20Pakistan%20Javed%20Miomdaal%20van%20Pakistan%20aan%20bat%2C%20achter%20he%2C%20Bestanddeelnr%20929-8094.jpg) |
+| Javed Miandad | Suyk, Koen / Anefo | CC0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARene%20Schoonheim%20and%20Javed%20Miandad%201978.jpg) |
 | Javed Omar | U.S. Embassy Dhaka | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3AJaved%20Omar.jpg) |
 | JC Archer | Ben Sutherland from Crystal Palace, London, UK | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AAustralia%20captain%20wicketkeeper%20Tim%20Paine%20and%20spin%20bowler%20Nathan%20Lyon%20of%20Australia%20discuss%20tactics%20as%20Jofra%20Archer%20walks%20to%20the%20wicket%20on%20Day%204%20of%20the%203rd%20Test%20of%20the%202019%20Ashes%20at%20Headingley%20(48630967226)%20(Archer%20cropped).jpg) |
 | JC Buttler | Ytfc23 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AJos%20Buttler%202017.jpg) |
@@ -276,13 +282,13 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | M Morkel | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMorne%20Morkel.jpg) |
 | M Muralitharan | NAPARAZZI | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMUTTIAH%20MURALITHARAN%20(5155181205).jpg) |
 | M Ntini | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMakhaya%20Ntini%204.jpg) |
+| M Theekshana | 04 ATM 04 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMaheesh.jpg) |
 | M Vijay | Dee03 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMurali%20Vijay.jpg) |
 | M Vohra | Magic Book of Record | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMananVohra%20Magic%20book%20of%20record.jpg) |
 | MA Agarwal | Dave Morton | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3A2%2038%20Agarwal%20mugshot.jpg) |
 | MA Butcher | William Samuel | Public domain | [Commons](https://commons.wikimedia.org/wiki/File%3ACricket%2C%20Oval%2C%2026th%20April%202007%20006%20(cropped).jpg) |
 | MA Starc | SirWellsy99 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMitchell%20Starc%20fielding%202021%20(cropped).jpg) |
 | MA Wood | Ytfc23 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMark%20Wood%20cricketer.jpg) |
-| Mahela Jayawardene | Amal316 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMahela%20Jayawardene%203.JPG) |
 | Mahmudullah | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMahmudullah%20Riyad%20(2)%20(cropped).jpg) |
 | Mashrafe Mortaza | Mohammed Tawsif Salam | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMashrafe%20Mortaza%20fielding%2C%2023%20January%2C%202009%2C%20Dhaka%20SBNS.jpg) |
 | MC Henriques | paddynapper | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMoises'%20Henriques%20NSW.jpg) |
@@ -290,6 +296,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | ME Waugh | paddynapper | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMark%20Waugh%20(3x4%20cropped).jpg) |
 | Mehedi Hasan Miraz | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3A%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80%20%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8%20%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%20(cropped).jpg) |
 | MEK Hussey | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMike%20Hussey%203.jpg) |
+| MG Bracewell | QWisps | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3A20261222%20Bracewell%20(cropped).jpg) |
 | MG Johnson | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMitchell%20Johnson%20YM.jpg) |
 | MH Yardy | Paul from United Kingdom | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMichael%20Yardy%202010.jpg) |
 | Misbah-ul-Haq | NAPARAZZI | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AMisbah-ul-Haq%20(cropped).jpg) |
@@ -407,6 +414,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | RRS Cornwall | Barbados Today | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARahkeem%20Cornwall%20collects%20first-ever%20CPL%20century.png) |
 | RS Bopara | Stephen Turner at English Wikipedia | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARavinder%20Bopara.jpg) |
 | RT Ponting | YellowMonkey/Blnguyen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARicky%20Ponting%20YM.jpg) |
+| Rubel Hossain | Nurunnaby Chowdhury (Hasive) | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARubel%20Hossain%20(2)%20(cropped).jpg) |
 | RV Uthappa | Blnguyen | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ARobin%20Uthappa%202.jpg) |
 | S Badrinath | Giridhar Mahadevan | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ASubramaniam%20Badrinath.JPG) |
 | S Chanderpaul | Ukexpat | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3ABrianLaraUkexpatCropped.jpg) |
@@ -511,6 +519,7 @@ All images from Wikimedia Commons under free (CC / public-domain / open-data) li
 | V Shankar | Dee03 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVijay%20Shankar%204.jpg) |
 | VD Philander | Harrias | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVernon-philander.jpg) |
 | Viv Richards | NAPARAZZI | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AViv%20Richards.jpg) |
+| VR Aaron | Dee03 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVarun%20Aaron.jpg) |
 | VR Iyer | Kolkata Knight Riders | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVenkatesh%20Iyer.png) |
 | VS Solanki | Harrias | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVikram%20Solanki.jpg) |
 | VVS Laxman | Fenopy | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File%3AVVSLaxman.jpg) |

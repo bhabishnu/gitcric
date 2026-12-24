@@ -173,9 +173,8 @@ const PHOTO_OVERRIDES: Record<string, string> = {
   "hist:courtney-walsh": "Courtney Walsh (1).jpg", // Courtney Walsh · B1 · tier B
   "hist:sunil-gavaskar": "Sunil Gavaskar BH.jpg", // Sunil Gavaskar · B1 · tier B
   "hist:dennis-lillee": "Dennis Keith Lillee (8121209028).jpg", // Dennis Lillee · B1 · tier B
-  "hist:mahela-jayawardene": "Mahela Jayawardene 3.JPG", // Mahela Jayawardene · B1 · tier B
-  "hist:javed-miandad": "Cricket Nederland tegen Pakistan Javed Miomdaal van Pakistan aan bat, achter he, Bestanddeelnr 929-8094.jpg", // Javed Miandad · B1 · tier C
-  "hist:ian-botham": "Sky Team.jpg", // Ian Botham · B1 · tier C
+  "hist:javed-miandad": "Rene Schoonheim and Javed Miandad 1978.jpg", // Javed Miandad
+  "hist:ian-botham": "Ian Botham headshot.jpg", // Ian Botham
   "hist:richard-hadlee": "Sir Richard Hadlee Fill the Basin for Christchurch.jpg", // Richard Hadlee · B1 · tier B
   "1dc12ab9": "Suresh Raina.jpg", // SK Raina · B2 · tier A
   "b17e2f24": "LOKESH RAHUL-15573141953 (cropped).JPG", // KL Rahul · B2 · tier B
@@ -366,6 +365,19 @@ const PHOTO_OVERRIDES: Record<string, string> = {
   "46a9bea1": "Tushar Deshpande.jpg", // TU Deshpande · C · tier C
   "c9c0fe50": "Alex Lees (cricketer).jpg", // AZ Lees · C · tier B
   "2e11c706": "Ben Cutting GABBA.jpg", // BCJ Cutting · C · tier C
+
+  // ── December 2026: players who had no photo, or a poor one. Each file names the
+  // player on its Commons page, and each one was looked at before it was added.
+  "hist:imran-khan": "Konferenz Pakistan und der Westen - Imran Khan (cropped).jpg", // Imran Khan
+  "2911de16": "Hasan ali (cropped).jpg", // Hasan Ali
+  "0a3d54b9": "Varun Aaron.jpg", // VR Aaron
+  "cad40f5e": "1 24 Brydon Carse.jpg", // BA Carse
+  "f24c6701": "Maheesh.jpg", // M Theekshana
+  "f56cd097": "Rubel Hossain (2) (cropped).jpg", // Rubel Hossain
+  "e38bce7a": "20261222 Bracewell (cropped).jpg", // MG Bracewell
+  "fc4375ef": "1 02 Bas de Leede.jpg", // BFW de Leede
+  "9811e35e": "Gulshan-Jha.png", // Gulsan Jha
+  "fc2fffb5": "Abdullah Shafique playing for Yorkshire.jpg", // Abdullah Shafique
 };
 
 /**
