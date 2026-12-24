@@ -77,3 +77,13 @@ test("shipped cricketer data is complete", () => {
     }
   }
 });
+
+test("no cricketer has two cards in one format", () => {
+  for (const bucket of BUCKETS) {
+    const rows = PLAYER_INDEX[bucket];
+    assert.equal(new Set(rows.map((r) => r.id)).size, rows.length, bucket);
+    assert.ok(rows.every((r) => getCricketerCard(bucket, r.id)), bucket);
+    // Both were once split in two: the career file and the match data name them differently.
+    assert.ok(!rows.some((r) => r.id === "hist:mahela-jayawardene" || r.id === "hist:wasim-akram"), bucket);
+  }
+});
