@@ -19,10 +19,10 @@ export class GitHubError extends Error {
  */
 const REQUEST_TIMEOUT_MS = 9_000;
 /**
- * Ceiling on a WHOLE scout. One scout is a profile call followed by parallel
- * year-batch calls, so per-request timeouts alone can stack (9s + 9s). A shared
- * deadline bounds the lot, which is what keeps us inside the serverless
- * function limit however many batches a long-lived account needs.
+ * Ceiling on a WHOLE scout. The yearly requests wait for the identity one, so
+ * per-request timeouts alone can stack (9s + 9s). A shared deadline bounds the
+ * lot, which is what keeps us inside the serverless function limit however many
+ * requests a long-lived account needs.
  */
 const TOTAL_BUDGET_MS = 14_000;
 
@@ -105,7 +105,13 @@ async function graphql<T>(query: string, variables: Record<string, unknown>, dea
   return json.data;
 }
 
-const PROFILE_QUERY = /* GraphQL */ `
+/*
+ * One scout is several small queries sent together rather than one big one:
+ * GitHub works through a query's fields one after another, so everything asked
+ * for in a single request adds up. Only the yearly totals have to wait, for the
+ * account's creation date.
+ */
+const IDENTITY_QUERY = /* GraphQL */ `
   query ($login: String!) {
     user(login: $login) {
       login
@@ -114,6 +120,13 @@ const PROFILE_QUERY = /* GraphQL */ `
       location
       createdAt
       followers { totalCount }
+    }
+  }
+`;
+
+const REPOS_QUERY = /* GraphQL */ `
+  query ($login: String!) {
+    user(login: $login) {
       repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: { field: STARGAZERS, direction: DESC }) {
         totalCount
         nodes {
@@ -124,6 +137,13 @@ const PROFILE_QUERY = /* GraphQL */ `
           languages(first: 6) { nodes { name } }
         }
       }
+    }
+  }
+`;
+
+const ACTIVITY_QUERY = /* GraphQL */ `
+  query ($login: String!) {
+    user(login: $login) {
       mergedPRs: pullRequests(states: MERGED) { totalCount }
       allPRs: pullRequests { totalCount }
       contributionsCollection {
@@ -138,9 +158,7 @@ const PROFILE_QUERY = /* GraphQL */ `
   }
 `;
 
-/** One request covering several years via aliased fields (GitFut-style), so a
- *  20-year-old account costs ~5 requests instead of 20 — friendlier to GitHub's
- *  concurrent/secondary rate limits. */
+/** One request covering several years via aliased fields. */
 function yearsBatchQuery(windows: { from: string; to: string }[]): string {
   const fields = windows
     .map(
@@ -150,9 +168,15 @@ function yearsBatchQuery(windows: { from: string; to: string }[]): string {
     .join("\n");
   return `query ($login: String!) { user(login: $login) { ${fields} } }`;
 }
-const LIFETIME_BATCH = 4;
+/**
+ * Years per request. Each request costs one point of an hourly quota of 5,000,
+ * and years sharing a request are read one after another. Measured on accounts
+ * of 13-19 years: 4 per request took ~2.8s a scout, 2 took ~2.2s, and 1 only
+ * ~1.9s for nearly twice the requests.
+ */
+const YEARS_PER_REQUEST = 2;
 
-interface ProfileData {
+interface Identity {
   user: {
     login: string;
     name: string | null;
@@ -160,6 +184,11 @@ interface ProfileData {
     location: string | null;
     createdAt: string | null;
     followers?: { totalCount: number } | null;
+  };
+}
+
+interface Repos {
+  user: {
     repositories?: {
       totalCount: number;
       nodes: {
@@ -170,6 +199,11 @@ interface ProfileData {
         languages: { nodes: { name: string }[] };
       }[];
     } | null;
+  };
+}
+
+interface Activity {
+  user: {
     mergedPRs?: { totalCount: number } | null;
     allPRs?: { totalCount: number } | null;
     contributionsCollection?: {
@@ -180,7 +214,7 @@ interface ProfileData {
       restrictedContributionsCount: number;
       contributionCalendar: { totalContributions: number };
     } | null;
-  } | null;
+  };
 }
 
 type YearWindow = { from: string; to: string };
@@ -224,15 +258,29 @@ function yearWindows(createdAt: string, nowISO: string): { from: string; to: str
   return out;
 }
 
+/** Contributions for each calendar year since the account was created. */
+async function fetchYears(login: string, createdAt: string, nowISO: string, deadline: number): Promise<number[]> {
+  const windows = yearWindows(createdAt, nowISO);
+  const batches: YearWindow[][] = [];
+  for (let i = 0; i < windows.length; i += YEARS_PER_REQUEST) batches.push(windows.slice(i, i + YEARS_PER_REQUEST));
+  return (await Promise.all(batches.map((batch) => fetchYearBatch(login, batch, deadline)))).flat();
+}
+
 /** Fetch the full GitFut signal set for a login. */
 export async function fetchSignals(login: string): Promise<Signals> {
-  // One deadline for the whole scout — profile call plus every year batch.
+  // One deadline for the whole scout, shared by every request in it.
   const deadline = Date.now() + TOTAL_BUDGET_MS;
-  const { user } = await graphql<ProfileData>(PROFILE_QUERY, { login }, deadline);
-  if (!user) throw new GitHubError(`No GitHub user "${login}"`, 404, "not_found");
-
   const nowISO = new Date().toISOString();
-  const repos = user.repositories?.nodes ?? [];
+  const [{ user, years }, { user: owned }, { user: activity }] = await Promise.all([
+    graphql<Identity>(IDENTITY_QUERY, { login }, deadline).then(async ({ user }) => ({
+      user,
+      years: await fetchYears(login, user.createdAt ?? nowISO, nowISO, deadline),
+    })),
+    graphql<Repos>(REPOS_QUERY, { login }, deadline),
+    graphql<Activity>(ACTIVITY_QUERY, { login }, deadline),
+  ]);
+
+  const repos = owned.repositories?.nodes ?? [];
   const repoStars = repos.map((r) => r.stargazerCount ?? 0);
   const totalStars = repoStars.reduce((a, b) => a + b, 0);
   const maxStars = repoStars.length ? Math.max(...repoStars) : 0;
@@ -259,13 +307,7 @@ export async function fetchSignals(login: string): Promise<Signals> {
     if (r.pushedAt) activeYearSet.add(new Date(r.pushedAt).getUTCFullYear());
   }
 
-  // lifetime contributions: sum per-year calendars, a few years per request and
-  // the requests in parallel — fast, and well within the concurrency limits.
-  const windows = yearWindows(user.createdAt ?? nowISO, nowISO);
-  const batches: YearWindow[][] = [];
-  for (let i = 0; i < windows.length; i += LIFETIME_BATCH) batches.push(windows.slice(i, i + LIFETIME_BATCH));
-  const years = (await Promise.all(batches.map((batch) => fetchYearBatch(login, batch, deadline)))).flat();
-  const cc = user.contributionsCollection ?? {
+  const cc = activity.contributionsCollection ?? {
     totalCommitContributions: 0,
     totalPullRequestContributions: 0,
     totalPullRequestReviewContributions: 0,
@@ -293,7 +335,7 @@ export async function fetchSignals(login: string): Promise<Signals> {
     location: user.location,
     followers: user.followers?.totalCount ?? 0,
     account_age_years: accountAge,
-    public_repos: user.repositories?.totalCount ?? repos.length,
+    public_repos: owned.repositories?.totalCount ?? repos.length,
     total_stars_owned: totalStars,
     max_repo_stars: maxStars,
     repo_stars: repoStars,
@@ -305,8 +347,8 @@ export async function fetchSignals(login: string): Promise<Signals> {
     active_years: Math.max(activeYearSet.size, activeCalendarYears),
     total_contributions_lifetime: lifetime,
     prs_to_others: cc.totalPullRequestContributions,
-    prs_merged_lifetime: user.mergedPRs?.totalCount ?? 0,
-    prs_opened_lifetime: user.allPRs?.totalCount ?? 0,
+    prs_merged_lifetime: activity.mergedPRs?.totalCount ?? 0,
+    prs_opened_lifetime: activity.allPRs?.totalCount ?? 0,
     reviews: cc.totalPullRequestReviewContributions,
     issues_closed: cc.totalIssueContributions,
     recent_commits: recentCommits,
