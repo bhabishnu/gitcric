@@ -7,7 +7,7 @@ Your GitHub, rated out of 99 — as a cricket card.
 [![CI](https://github.com/bhabishnu/gitcric/actions/workflows/ci.yml/badge.svg)](https://github.com/bhabishnu/gitcric/actions/workflows/ci.yml)
 
 Type a GitHub username and get a card, then meet the real cricketer you'd be in Tests,
-ODIs, T20Is and the IPL. Behind it is a rating engine built from 10,821 matches of
+ODIs, T20Is and the IPL. Behind it is a rating engine built from 8,509 matches of
 ball-by-ball cricket data, so the player you're matched with has earned their number too.
 
 <p align="center">
@@ -35,8 +35,8 @@ The card also flies your flag, read from your GitHub location, and marks your to
 ## The cricket half
 
 GitHub hands you clean numbers. Cricket doesn't, so every rating here is worked out from
-raw data. A TypeScript pipeline reads 10,821 matches from [Cricsheet](https://cricsheet.org)
-and turns them into 2,698 cards for 1,684 cricketers, one for each format they qualify in.
+raw data. A TypeScript pipeline reads 8,509 men's matches from [Cricsheet](https://cricsheet.org)
+and turns them into 2,823 cards for 1,781 cricketers, one for each format they qualify in.
 
 - **Formats are separate worlds.** A player is only measured against others in the same
   format, because a great T20 strike rate means nothing in a Test.
@@ -52,10 +52,10 @@ The result ships as static JSON, so nothing queries a database when you open a c
 The full method is in [`docs/pipeline.md`](docs/pipeline.md).
 
 Twins are drawn from cricketers with a card in at least two formats, within 3 OVR of you
-(4 at the top, where the pool thins). The pick is seeded on your username, so your card
-only changes when your rating does.
+(4 at the top, where the pool thins). The pick is seeded on your username, so your
+twins only change when your rating or the cricket data does.
 
-534 player photos come from Wikimedia Commons under free licences, credited in
+543 player photos come from Wikimedia Commons under free licences, credited in
 [`web/public/players/CREDITS.md`](web/public/players/CREDITS.md). Where Commons has
 nothing usable, the card falls back to a monogram rather than ship something wrong.
 
@@ -88,7 +88,7 @@ twelve months, which is why 99 is effectively unreachable and even 96 is rare.
 
 The point of the cap is the twins. User OVRs are calibrated onto the *same* 40–99
 scale as the real cricketers in the database, so "you're a 94" and "Muralitharan is
-a 92 in ODIs" are the same sentence. Without that, matching you to a cricketer would be
+a 95 in Tests" are the same sentence. Without that, matching you to a cricketer would be
 decoration. With it, it's a lookup.
 
 The cricketer side is stricter still: peak caps at 88, the greatness band runs
