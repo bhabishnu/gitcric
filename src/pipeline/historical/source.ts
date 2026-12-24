@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import type { FormatBucket } from "../../types/stats.js";
-import { HISTORICAL_META, HISTORICAL_SOURCES, type ColumnMap } from "../../config/historical.js";
+import { HISTORICAL_META, HISTORICAL_SOURCES, type ColumnMap, type HistoricalSource } from "../../config/historical.js";
 
 /** One player's FULL-CAREER totals in one format, normalized to canonical fields.
  * Optional fields are null when the historical record doesn't track them. */
@@ -147,31 +147,31 @@ function applyMeta(row: HistoricalCareer): void {
   if (st != null && row.stumpings == null) row.stumpings = st;
 }
 
-/** Load every configured historical source. Earlier sources take PRECEDENCE at
- * the PLAYER level: once a player appears in an earlier source (the curated seed),
- * ALL their rows in later sources are skipped — so a seed player is never partly
- * overwritten nor split across sources. Reports the skipped players. */
-export function loadHistorical(): HistoricalCareer[] {
+/** Load every configured historical source. Earlier sources take PRECEDENCE per
+ * player AND format: a later source never overwrites a career row the curated seed
+ * already has, but it can add a format the seed is missing (the seed has McGrath's
+ * Tests, not his ODIs). Reports the skipped rows. */
+export function loadHistorical(sources: HistoricalSource[] = HISTORICAL_SOURCES): HistoricalCareer[] {
   const out: HistoricalCareer[] = [];
-  const seenPlayers = new Set<string>(); // player keys from EARLIER sources
+  const seenRows = new Set<string>(); // player + format keys from EARLIER sources
   const skipped: { name: string; bucket: string }[] = [];
-  const pkey = (r: HistoricalCareer) => (r.cricinfoId ?? r.name).toLowerCase();
+  const rowKey = (r: HistoricalCareer) => `${(r.cricinfoId ?? r.name).toLowerCase()}|${r.bucket}`;
 
-  for (const src of HISTORICAL_SOURCES) {
+  for (const src of sources) {
     if (!existsSync(src.path)) continue;
     const thisSource = new Set<string>();
     for (const row of parseCsv(src.path, src.columnMap)) {
       applyMeta(row);
-      const k = pkey(row);
-      if (seenPlayers.has(k)) { skipped.push({ name: row.name, bucket: row.bucket }); continue; }
+      const k = rowKey(row);
+      if (seenRows.has(k)) { skipped.push({ name: row.name, bucket: row.bucket }); continue; }
       out.push(row);
       thisSource.add(k);
     }
-    for (const k of thisSource) seenPlayers.add(k);
+    for (const k of thisSource) seenRows.add(k);
   }
   if (skipped.length) {
     const names = [...new Set(skipped.map((s) => s.name))];
-    console.log(`  [historical] seed precedence — skipped ${skipped.length} rows from ${names.length} players already in the seed: ${names.join(", ")}`);
+    console.log(`  [historical] seed precedence — skipped ${skipped.length} rows the seed already has, from ${names.length} players: ${names.join(", ")}`);
   }
   return out;
 }
