@@ -26,21 +26,23 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             web/package-lock.json
-      # The web scripts import the pipeline's source, so both need installing.
-      - run: npm ci
+      # Vercel installs only web/, so the build has to work before the root packages are there.
       - run: npm ci
         working-directory: web
-      - name: Typecheck pipeline
-        run: npm run typecheck
-      # First, because it generates the Next.js types the web typecheck reads.
       # The build downloads fonts from Google, which can fail briefly, so it gets a second try.
       - name: Build web app
         run: npm run build || npm run build
         working-directory: web
+      - run: npm ci
+      - name: Typecheck pipeline
+        run: npm run typecheck
+      - name: Test pipeline
+        run: npm test
+      # After the build, which generates the Next.js types this reads.
       - name: Typecheck web app
         run: npm run typecheck
         working-directory: web
-      - name: Test
+      - name: Test web app
         run: npm test
         working-directory: web
       - name: Check card copy

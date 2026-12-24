@@ -49,6 +49,7 @@ npm run copy-check
 npm run build
 ```
 
+- If you change `src/`, also run `npm test` and `npm run typecheck` in the repo root.
 - Add a test for any bug you fix.
 - If you change scoring, run `npm run calibrate` before and after, and include both
   outputs. Everyone's rating moves with those constants.
